@@ -10,7 +10,7 @@ export default async function HomePage() {
   const patterns = await getAllPatterns(true);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FC]">
       <Navbar />
       <main className="flex-1">
         <HomeClient initialPatterns={patterns} />

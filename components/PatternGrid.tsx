@@ -1,8 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { Pattern } from '@/lib/types';
 import PatternCard from './PatternCard';
+import PatternActionModal from './PatternActionModal';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 
 interface PatternGridProps {
   patterns: Pattern[];
@@ -10,61 +12,106 @@ interface PatternGridProps {
   onResetSearch?: () => void;
 }
 
+const INITIAL_VISIBLE_COUNT = 16;
+
 export default function PatternGrid({
   patterns,
   searchQuery,
   onResetSearch,
 }: PatternGridProps) {
-  const filteredPatterns = useMemo(() => {
-    if (!searchQuery.trim()) return patterns;
-    const query = searchQuery.toLowerCase();
-    return patterns.filter(
-      (p) =>
-        p.title.toLowerCase().includes(query) ||
-        p.difficulty_tag?.toLowerCase().includes(query) ||
-        p.pdf_size?.toLowerCase().includes(query)
-    );
-  }, [patterns, searchQuery]);
+  const [showAll, setShowAll] = useState(false);
+  const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
+
+  const isFiltered = searchQuery.trim().length > 0;
+  const displayedPatterns =
+    isFiltered || showAll ? patterns : patterns.slice(0, INITIAL_VISIBLE_COUNT);
 
   return (
-    <div id="patterns" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pt-0 pb-6">
-      {/* If Search is Active */}
+    <section
+      id="patterns"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9"
+    >
       {searchQuery.trim() && (
-        <div className="flex items-center justify-between border-b border-stone-200 pb-3 mb-6">
-          <span className="text-xs text-stone-500 font-medium">
-            Search results for &ldquo;{searchQuery}&rdquo; ({filteredPatterns.length})
-          </span>
+        <div className="flex items-center justify-between bg-white border border-slate-200 rounded-2xl px-4 py-3 mb-5 shadow-xs">
+          <p className="text-xs sm:text-sm text-slate-700">
+            Results for{' '}
+            <span className="font-bold text-slate-900">
+              &ldquo;{searchQuery}&rdquo;
+            </span>{' '}
+            ({patterns.length})
+          </p>
           {onResetSearch && (
             <button
+              type="button"
               onClick={onResetSearch}
-              className="text-xs text-stone-700 underline hover:text-[#E65F43]"
+              className="text-xs font-bold text-[#2563EB] hover:underline cursor-pointer"
             >
-              Clear search
+              Clear
             </button>
           )}
         </div>
       )}
 
-      {/* Grid of all crochet patterns directly */}
-      {filteredPatterns.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7">
-          {filteredPatterns.map((pattern) => (
-            <PatternCard key={pattern.id} pattern={pattern} />
-          ))}
-        </div>
+      {/* Pattern Grid */}
+      {displayedPatterns.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {displayedPatterns.map((pattern) => (
+              <PatternCard
+                key={pattern.id}
+                pattern={pattern}
+                onSelectPattern={setSelectedPattern}
+              />
+            ))}
+          </div>
+
+          {!isFiltered && patterns.length > INITIAL_VISIBLE_COUNT && (
+            <div className="mt-9 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl transition-colors min-h-[44px] cursor-pointer shadow-sm"
+              >
+                {showAll ? (
+                  <>
+                    <span>Show Top {INITIAL_VISIBLE_COUNT} Patterns</span>
+                    <ArrowUp className="w-4 h-4" />
+                  </>
+                ) : (
+                  <>
+                    <span>View All {patterns.length} Patterns</span>
+                    <ArrowDown className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+        </>
       ) : (
-        <div className="py-16 text-center text-stone-500">
-          <p className="font-serif text-lg mb-2">No patterns found matching &ldquo;{searchQuery}&rdquo;.</p>
+        <div className="bg-white border border-slate-200 rounded-3xl py-12 px-6 text-center space-y-3 shadow-xs">
+          <p className="font-display text-lg font-bold text-slate-900">
+            No patterns found
+          </p>
+          <p className="text-sm text-slate-600">
+            Try clearing your search to browse all printable patterns.
+          </p>
           {onResetSearch && (
             <button
+              type="button"
               onClick={onResetSearch}
-              className="text-xs font-semibold uppercase tracking-wider text-stone-900 underline hover:text-[#E65F43]"
+              className="inline-flex items-center justify-center px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer"
             >
-              View all patterns
+              Show All Patterns
             </button>
           )}
         </div>
       )}
-    </div>
+
+      {/* Quick Guided Unlock / Buy Modal */}
+      <PatternActionModal
+        pattern={selectedPattern}
+        onClose={() => setSelectedPattern(null)}
+      />
+    </section>
   );
 }

@@ -10,7 +10,7 @@ export default async function BestSellersPage() {
   const allPatterns = await getAllPatterns(true);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FC]">
       <Navbar />
       <BestSellersClient initialPatterns={allPatterns} />
       <Footer />

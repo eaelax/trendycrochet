@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 import AdminDashboard from '@/components/AdminDashboard';
 
 export const metadata: Metadata = {
-  title: 'Admin Console — Trendy Crochet Patterns',
+  title: 'Admin Console — Trendy Patterns',
   robots: {
     index: false,
     follow: false,
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TrendyCrochetAdminPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA]">
       <main className="flex-1">
         <AdminDashboard />
       </main>

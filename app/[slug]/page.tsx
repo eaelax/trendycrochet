@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PatternDetailClient from '@/components/PatternDetailClient';
-import { getPatternBySlug } from '@/lib/storage';
+import { getAllPatterns, getPatternBySlug } from '@/lib/storage';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!pattern) {
     return {
-      title: 'Pattern Not Found — Trendy Crochet Patterns',
+      title: 'Pattern Not Found — Trendy Patterns',
       description: 'The requested crochet pattern could not be found.',
     };
   }
 
-  const title = `${pattern.title} (FREE PDF) — Trendy Crochet Patterns`;
+  const title = `${pattern.title} (FREE PDF) — Trendy Patterns`;
   const description = `Download ${pattern.title} free printable PDF crochet pattern guide (${pattern.pdf_size}). Instant download.`;
   const imageUrl = pattern.image_url;
 
@@ -59,17 +59,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CrochetPatternPage({ params }: PageProps) {
   const { slug } = await params;
-  const pattern = await getPatternBySlug(slug);
+  const [pattern, allPatterns] = await Promise.all([
+    getPatternBySlug(slug),
+    getAllPatterns(true),
+  ]);
 
   if (!pattern) {
     notFound();
   }
 
+  const relatedPatterns = allPatterns
+    .filter((p) => p.slug !== pattern.slug)
+    .slice(0, 4);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FC]">
       <Navbar />
       <main className="flex-1">
-        <PatternDetailClient pattern={pattern} />
+        <PatternDetailClient
+          pattern={pattern}
+          relatedPatterns={relatedPatterns}
+        />
       </main>
       <Footer />
     </div>
