@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Buyer Protection & Refund Policy — Trendy Patterns',
+  title: 'Buyer Protection & Refund Policy — Trendy Crochet',
   description:
-    'Buyer protection and instant digital delivery refund policy for Trendy Patterns PDF patterns.',
+    'Buyer protection and instant digital delivery refund policy for Trendy Crochet PDF patterns.',
 };
 
 export default function RefundPolicyPage() {

@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 import AdminDashboard from '@/components/AdminDashboard';
 
 export const metadata: Metadata = {
-  title: 'Admin Console — Trendy Patterns',
+  title: 'Admin Console — Trendy Crochet',
   robots: {
     index: false,
     follow: false,

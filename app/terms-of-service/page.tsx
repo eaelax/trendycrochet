@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Trendy Patterns',
+  title: 'Terms of Service — Trendy Crochet',
   description:
-    'Terms of Service for purchasing or unlocking digital crochet PDF guides on Trendy Patterns.',
+    'Terms of Service for purchasing or unlocking digital crochet PDF guides on Trendy Crochet.',
 };
 
 export default function TermsOfServicePage() {
@@ -38,7 +38,7 @@ export default function TermsOfServicePage() {
               1. Digital Product License
             </h2>
             <p>
-              All crochet patterns offered on Trendy Patterns are digital printable PDF guides. Downloading or purchasing a pattern grants you a personal, non-exclusive license to print and use the guide for personal crafting and gifts.
+              All crochet patterns offered on Trendy Crochet are digital printable PDF guides. Downloading or purchasing a pattern grants you a personal, non-exclusive license to print and use the guide for personal crafting and gifts.
             </p>
           </section>
 

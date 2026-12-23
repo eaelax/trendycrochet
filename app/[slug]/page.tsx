@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!pattern) {
     return {
-      title: 'Pattern Not Found — Trendy Patterns',
+      title: 'Pattern Not Found — Trendy Crochet',
       description: 'The requested crochet pattern could not be found.',
     };
   }
 
-  const title = `${pattern.title} (FREE PDF) — Trendy Patterns`;
+  const title = `${pattern.title} (FREE PDF) — Trendy Crochet`;
   const description = `Download ${pattern.title} free printable PDF crochet pattern guide (${pattern.pdf_size}). Instant download.`;
   const imageUrl = pattern.image_url;
 

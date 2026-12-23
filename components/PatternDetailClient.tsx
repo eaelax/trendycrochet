@@ -85,8 +85,8 @@ export default function PatternDetailClient({
                   sizes="(max-width: 768px) 100vw, 42vw"
                 />
                 {pattern.is_best_seller && (
-                  <span className="absolute top-3 left-3 bg-slate-900/90 backdrop-blur-xs text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-xs">
-                    Best Seller
+                  <span className="absolute top-3 left-3 bg-[#DC2626] text-white text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg shadow-sm">
+                    BEST SELLER
                   </span>
                 )}
               </div>
@@ -136,9 +136,14 @@ export default function PatternDetailClient({
                     <h2 className="font-display text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                       Instant Printable PDF
                     </h2>
-                    <span className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tabular-nums shrink-0">
-                      $2.00
-                    </span>
+                    <div className="flex items-baseline gap-2.5 shrink-0 font-mono tabular-nums">
+                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#DC2626] line-through">
+                        $5.00
+                      </span>
+                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        $2.00
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -146,10 +151,10 @@ export default function PatternDetailClient({
                   href={directBuyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
+                  className="w-full py-3.5 px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
                 >
                   <ShoppingBag className="w-5 h-5 shrink-0" />
-                  <span>Download Instantly</span>
+                  <span>BUY NOW</span>
                 </a>
               </div>
 
@@ -170,7 +175,7 @@ export default function PatternDetailClient({
                 </div>
 
                 <ol className="text-xs sm:text-sm text-slate-700 space-y-1 font-medium pl-1">
-                  <li>1. Click &ldquo;Get Free PDF Now&rdquo; below</li>
+                  <li>1. Click &ldquo;FREE DOWNLOAD&rdquo; below</li>
                   <li>2. Complete 1 quick sponsor verification (~30 seconds)</li>
                   <li>3. Your printable PDF file unlocks automatically</li>
                 </ol>
@@ -179,10 +184,10 @@ export default function PatternDetailClient({
                   href={pattern.cpa_locker_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
+                  className="w-full py-3.5 px-5 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
                 >
                   <Download className="w-5 h-5 shrink-0" />
-                  <span>Get Free PDF Now</span>
+                  <span>FREE DOWNLOAD</span>
                 </a>
               </div>
             </div>

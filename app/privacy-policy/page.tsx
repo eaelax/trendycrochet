@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Trendy Patterns',
+  title: 'Privacy Policy — Trendy Crochet',
   description:
-    'Privacy Policy for Trendy Patterns detailing how visitor privacy, payments, and digital downloads are handled safely.',
+    'Privacy Policy for Trendy Crochet detailing how visitor privacy, payments, and digital downloads are handled safely.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
               1. Information We Do Not Collect
             </h2>
             <p>
-              Trendy Patterns does not require account registration to browse patterns and never collects, stores, or sells credit card numbers or sensitive financial data on our servers.
+              Trendy Crochet does not require account registration to browse patterns and never collects, stores, or sells credit card numbers or sensitive financial data on our servers.
             </p>
           </section>
 

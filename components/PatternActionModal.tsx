@@ -120,9 +120,14 @@ export default function PatternActionModal({
               <h3 className="font-display text-base font-extrabold text-slate-900 leading-snug">
                 Instant Printable PDF
               </h3>
-              <span className="font-display text-2xl font-extrabold text-slate-900 font-mono tabular-nums shrink-0">
-                $2.00
-              </span>
+              <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
+                <span className="font-display text-2xl font-extrabold text-[#DC2626] line-through">
+                  $5.00
+                </span>
+                <span className="font-display text-2xl font-extrabold text-slate-900">
+                  $2.00
+                </span>
+              </div>
             </div>
           </div>
 
@@ -130,10 +135,10 @@ export default function PatternActionModal({
             href={directBuyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
+            className="w-full py-3.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" />
-            <span>Download Instantly</span>
+            <span>BUY NOW</span>
           </a>
         </div>
 
@@ -155,7 +160,7 @@ export default function PatternActionModal({
 
           {/* Clear mini-steps so users finish the offer */}
           <ol className="text-xs text-slate-700 space-y-1 font-medium pl-1">
-            <li>1. Click &ldquo;Get Free PDF Now&rdquo; below to open verification</li>
+            <li>1. Click &ldquo;FREE DOWNLOAD&rdquo; below to open verification</li>
             <li>2. Complete 1 quick sponsor step (takes ~30 seconds)</li>
             <li>3. Your printable PDF guide unlocks automatically</li>
           </ol>
@@ -164,10 +169,10 @@ export default function PatternActionModal({
             href={pattern.cpa_locker_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
+            className="w-full py-3.5 px-4 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
           >
             <Download className="w-4 h-4 shrink-0" />
-            <span>Get Free PDF Now</span>
+            <span>FREE DOWNLOAD</span>
           </a>
         </div>
 

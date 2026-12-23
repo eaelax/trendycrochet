@@ -162,7 +162,10 @@ export default function HeroBanner({
                   <span className="text-slate-300">·</span>
                   <span className="text-[#059669]">FREE</span>
                   <span className="text-slate-300">/</span>
-                  <span className="text-[#2563EB] font-mono">$2</span>
+                  <span className="text-[#DC2626] line-through font-mono font-extrabold">
+                    $5
+                  </span>
+                  <span className="text-[#2563EB] font-mono font-extrabold">$2</span>
                 </div>
               )}
 

@@ -11,18 +11,18 @@ import '@fontsource/jetbrains-mono/600.css';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Trendy Patterns — Printable Crochet PDF Guides',
+  title: 'Trendy Crochet — Printable Crochet PDF Guides',
   description:
     'Download charming crochet patterns in instant printable PDF format. Unlock free in 30 seconds or buy instant access for $2.00.',
   openGraph: {
-    title: 'Trendy Patterns — Printable Crochet PDF Guides',
+    title: 'Trendy Crochet — Printable Crochet PDF Guides',
     description:
       'Download charming crochet patterns in instant printable PDF format.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Trendy Patterns — Printable Crochet PDF Guides',
+    title: 'Trendy Crochet — Printable Crochet PDF Guides',
     description:
       'Download charming crochet patterns in instant printable PDF format.',
   },

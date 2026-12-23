@@ -39,7 +39,7 @@ export default function PatternCard({
   const reviewCount = pattern.reviews_count ?? 128;
 
   return (
-    <article className="group flex flex-col bg-white rounded-3xl border border-slate-200/90 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-colors transition-shadow duration-150 hover:border-blue-400 hover:shadow-[0_10px_24px_rgba(37,99,235,0.10)] overflow-hidden">
+    <article className="group flex flex-col h-full bg-white rounded-3xl border border-slate-200/90 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-colors transition-shadow duration-150 hover:border-blue-400 hover:shadow-[0_10px_24px_rgba(37,99,235,0.10)] overflow-hidden">
       {/* Gallery Inset Pattern Preview — static frame, no zoom/shift on hover */}
       <div className="p-2 pb-0">
         <Link
@@ -58,17 +58,18 @@ export default function PatternCard({
           />
 
           {pattern.is_best_seller && (
-            <span className="absolute top-2.5 left-2.5 bg-slate-900/90 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs">
-              Best Seller
+            <span className="absolute top-2.5 left-2.5 bg-[#DC2626] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg shadow-sm">
+              BEST SELLER
             </span>
           )}
         </Link>
       </div>
 
-      {/* Compact Structured Content — zero wasted empty space */}
-      <div className="p-3 sm:p-3.5 flex flex-col flex-1 justify-between gap-2.5">
+      {/* Uniformly Aligned Card Body */}
+      <div className="p-3 sm:p-3.5 flex flex-col flex-1 gap-2.5">
         <div className="space-y-1">
-          <Link href={`/${pattern.slug}`} className="block">
+          {/* Fixed 2-line title container so metadata, rating bar, and CTA align across every card in a row */}
+          <Link href={`/${pattern.slug}`} className="block min-h-[2.65rem]">
             <h3 className="font-display text-sm sm:text-[15px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#2563EB] transition-colors">
               {pattern.title}
             </h3>
@@ -78,7 +79,7 @@ export default function PatternCard({
           </p>
         </div>
 
-        {/* Anchored Rating + Uniform Price Bar */}
+        {/* Anchored Rating + Uniform Price Bar with $5 strikethrough offer */}
         <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 tabular-nums">
           <span className="inline-flex items-center gap-1 text-sm font-extrabold text-slate-900">
             <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
@@ -88,10 +89,13 @@ export default function PatternCard({
             </span>
           </span>
 
-          <div className="inline-flex items-center gap-1 text-sm font-extrabold shrink-0">
+          <div className="inline-flex items-center gap-1.5 text-sm font-extrabold shrink-0">
             <span className="text-[#059669]">FREE</span>
             <span className="text-slate-300 font-semibold">/</span>
-            <span className="text-[#2563EB] font-mono">$2</span>
+            <span className="text-[#DC2626] line-through font-mono font-extrabold">
+              $5
+            </span>
+            <span className="text-[#2563EB] font-mono font-extrabold">$2</span>
           </div>
         </div>
 
@@ -99,7 +103,7 @@ export default function PatternCard({
           <button
             type="button"
             onClick={() => onSelectPattern(pattern)}
-            className="w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] cursor-pointer shadow-xs"
+            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] cursor-pointer shadow-xs"
           >
             <span>Get Pattern</span>
             <ArrowRight className="w-4 h-4" />
@@ -107,7 +111,7 @@ export default function PatternCard({
         ) : (
           <Link
             href={`/${pattern.slug}`}
-            className="w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] shadow-xs"
+            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] shadow-xs"
           >
             <span>Get Pattern</span>
             <ArrowRight className="w-4 h-4" />

@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import { ShieldCheck, Lock, FileCheck2, CreditCard, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Security & Safe Checkout — Trendy Patterns',
+  title: 'Security & Safe Checkout — Trendy Crochet',
   description:
-    'Learn how Trendy Patterns protects your privacy, payments, and PDF downloads with encrypted checkout and verified safe files.',
+    'Learn how Trendy Crochet protects your privacy, payments, and PDF downloads with encrypted checkout and verified safe files.',
 };
 
 export default function SecurityPage() {
@@ -28,7 +28,7 @@ export default function SecurityPage() {
             Security &amp; Safe Checkout
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-            Every purchase and free pattern unlock on Trendy Patterns is protected by industry-standard encryption and verified file delivery.
+            Every purchase and free pattern unlock on Trendy Crochet is protected by industry-standard encryption and verified file delivery.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function SecurityPage() {
               Trusted Payment Processors
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Direct $2.00 purchases are processed securely through Payhip and Gumroad (PCI-DSS Level 1 compliant). Trendy Patterns never stores your card or banking details.
+              Direct $2.00 purchases are processed securely through Payhip and Gumroad (PCI-DSS Level 1 compliant). Trendy Crochet never stores your card or banking details.
             </p>
           </div>
 
