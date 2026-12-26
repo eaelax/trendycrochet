@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { Pattern } from '@/lib/types';
+import { filterPatternsByQuery } from '@/lib/utils';
 import PatternCard from '@/components/PatternCard';
 import PatternActionModal from '@/components/PatternActionModal';
 import Link from 'next/link';
@@ -68,13 +69,7 @@ export default function BestSellersClient({
 
   const bestSellers = useMemo(() => {
     const base = patterns.filter((p) => p.is_best_seller);
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return base;
-    return base.filter(
-      (p) =>
-        p.title.toLowerCase().includes(query) ||
-        p.difficulty_tag?.toLowerCase().includes(query)
-    );
+    return filterPatternsByQuery(base, searchQuery);
   }, [patterns, searchQuery]);
 
   return (

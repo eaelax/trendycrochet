@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { Pattern } from '@/lib/types';
+import { filterPatternsByQuery } from '@/lib/utils';
 import HeroBanner from './HeroBanner';
 import PatternGrid from './PatternGrid';
 import DownloadSteps from './DownloadSteps';
@@ -66,20 +67,12 @@ export default function HomeClient({ initialPatterns }: HomeClientProps) {
   }, []);
 
   const filteredPatterns = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return patterns;
-    return patterns.filter(
-      (p) =>
-        p.title.toLowerCase().includes(query) ||
-        p.difficulty_tag?.toLowerCase().includes(query) ||
-        p.description?.toLowerCase().includes(query)
-    );
+    return filterPatternsByQuery(patterns, searchQuery);
   }, [patterns, searchQuery]);
 
   return (
     <>
       <HeroBanner
-        patterns={patterns}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         totalPatterns={patterns.length}
