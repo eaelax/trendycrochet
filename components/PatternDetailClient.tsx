@@ -56,13 +56,13 @@ export default function PatternDetailClient({
 
   return (
     <>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
         <div className="mb-5">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Back to Home</span>
           </Link>
         </div>
@@ -71,7 +71,7 @@ export default function PatternDetailClient({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-start md:items-stretch">
           {/* LEFT: Gallery-Framed Pattern Visual matching right-column height */}
           <div className="md:col-span-5 flex w-full">
-            <div className="w-full h-[280px] sm:h-[340px] md:h-full rounded-3xl bg-white border border-slate-200/90 shadow-sm p-2.5 flex">
+            <div className="w-full aspect-square md:aspect-auto md:h-full rounded-3xl bg-white border border-slate-200/90 shadow-sm p-2.5 flex">
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-100">
                 <Image
                   src={useFallback ? studioFallbackImg : rawUrl}
@@ -102,7 +102,7 @@ export default function PatternDetailClient({
           >
             <div className="space-y-4">
               <div className="space-y-2">
-                <div className="flex items-center gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs font-semibold text-slate-500 whitespace-nowrap overflow-x-auto pb-0.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-500">
                   <span className="text-[#2563EB] font-bold uppercase tracking-wide shrink-0">
                     {pattern.difficulty_tag || 'Beginner Friendly'}
                   </span>
@@ -136,11 +136,11 @@ export default function PatternDetailClient({
                     <h2 className="font-display text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                       Instant Printable PDF
                     </h2>
-                    <div className="flex items-baseline gap-2.5 shrink-0 font-mono tabular-nums">
-                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#DC2626] line-through">
+                    <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
+                      <span className="font-display text-xl sm:text-3xl font-extrabold text-[#DC2626] line-through">
                         $5.00
                       </span>
-                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                      <span className="font-display text-xl sm:text-3xl font-extrabold text-slate-900">
                         $2.00
                       </span>
                     </div>

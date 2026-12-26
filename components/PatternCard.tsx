@@ -69,8 +69,8 @@ export default function PatternCard({
       <div className="p-3 sm:p-3.5 flex flex-col flex-1 gap-2.5">
         <div className="space-y-1">
           {/* Fixed 2-line title container so metadata, rating bar, and CTA align across every card in a row */}
-          <Link href={`/${pattern.slug}`} className="block min-h-[2.65rem]">
-            <h3 className="font-display text-sm sm:text-[15px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#2563EB] transition-colors">
+          <Link href={`/${pattern.slug}`} className="block min-h-[2.75rem]">
+            <h3 className="font-display text-[15px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#2563EB] transition-colors">
               {pattern.title}
             </h3>
           </Link>
@@ -80,16 +80,16 @@ export default function PatternCard({
         </div>
 
         {/* Anchored Rating + Uniform Price Bar with $5 strikethrough offer */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2 tabular-nums">
-          <span className="inline-flex items-center gap-1 text-sm font-extrabold text-slate-900">
-            <Star className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
+        <div className="bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5 tabular-nums text-xs sm:text-[13px]">
+          <span className="inline-flex items-center gap-1 font-extrabold text-slate-900 min-w-0">
+            <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
             <span>{ratingValue}</span>
-            <span className="text-slate-500 font-semibold">
+            <span className="text-slate-500 font-semibold truncate">
               ({reviewCount})
             </span>
           </span>
 
-          <div className="inline-flex items-center gap-1.5 text-sm font-extrabold shrink-0">
+          <div className="inline-flex items-center gap-1 font-extrabold shrink-0">
             <span className="text-[#059669]">FREE</span>
             <span className="text-slate-300 font-semibold">/</span>
             <span className="text-[#DC2626] line-through font-mono font-extrabold">
@@ -103,18 +103,18 @@ export default function PatternCard({
           <button
             type="button"
             onClick={() => onSelectPattern(pattern)}
-            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] cursor-pointer shadow-xs"
+            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[44px] cursor-pointer shadow-xs"
           >
             <span>Get Pattern</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         ) : (
           <Link
             href={`/${pattern.slug}`}
-            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] shadow-xs"
+            className="mt-auto w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[44px] shadow-xs"
           >
             <span>Get Pattern</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         )}
       </div>

@@ -77,9 +77,9 @@ export default function BestSellersClient({
       <div className="mb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all mb-5"
+          className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all mb-5"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Back to Home</span>
         </Link>
 
@@ -108,14 +108,14 @@ export default function BestSellersClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search best sellers..."
-                className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] min-h-[42px]"
+                className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] min-h-[44px]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-800"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-800 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

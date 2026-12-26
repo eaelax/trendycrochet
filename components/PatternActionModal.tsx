@@ -104,7 +104,7 @@ export default function PatternActionModal({
             type="button"
             onClick={onClose}
             aria-label="Close popup"
-            className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -121,10 +121,10 @@ export default function PatternActionModal({
                 Instant Printable PDF
               </h3>
               <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
-                <span className="font-display text-2xl font-extrabold text-[#DC2626] line-through">
+                <span className="font-display text-xl sm:text-2xl font-extrabold text-[#DC2626] line-through">
                   $5.00
                 </span>
-                <span className="font-display text-2xl font-extrabold text-slate-900">
+                <span className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
                   $2.00
                 </span>
               </div>
