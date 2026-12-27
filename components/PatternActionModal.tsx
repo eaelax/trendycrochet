@@ -66,12 +66,12 @@ export default function PatternActionModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 my-4"
+        className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3.5 my-4"
       >
         {/* Top Row: Thumbnail + Title + Close */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
               <Image
                 src={useFallback ? studioFallbackImg : rawUrl}
                 alt={pattern.title}
@@ -93,7 +93,7 @@ export default function PatternActionModal({
               </div>
               <h2
                 id="modal-pattern-title"
-                className="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-snug line-clamp-2 mt-0.5"
+                className="font-display text-base sm:text-lg font-extrabold text-slate-900 leading-snug line-clamp-2 mt-0.5"
               >
                 {pattern.title}
               </h2>
@@ -104,30 +104,30 @@ export default function PatternActionModal({
             type="button"
             onClick={onClose}
             aria-label="Close popup"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Choice 1: Instant Paid Checkout ($2.00) */}
-        <div className="bg-[#EFF6FF] border border-blue-200 rounded-2xl p-4 space-y-3">
-          <div className="space-y-1 pb-2.5 border-b border-blue-200/70">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
-              Fastest Option · Zero Steps
-            </p>
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-base font-extrabold text-slate-900 leading-snug">
+        <div className="bg-[#EFF6FF] border border-blue-200 rounded-xl p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-blue-200/70">
+            <div>
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                Fastest Option · Zero Steps
+              </p>
+              <h3 className="font-display text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 Instant Printable PDF
               </h3>
-              <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
-                <span className="font-display text-xl sm:text-2xl font-extrabold text-[#DC2626] line-through">
-                  $5.00
-                </span>
-                <span className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
-                  $2.00
-                </span>
-              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5 shrink-0 font-mono tabular-nums">
+              <span className="font-display text-lg sm:text-xl font-extrabold text-[#DC2626] line-through">
+                $5.00
+              </span>
+              <span className="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                $2.00
+              </span>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ export default function PatternActionModal({
             href={directBuyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
+            className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[44px]"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" />
             <span>BUY NOW</span>
@@ -143,23 +143,23 @@ export default function PatternActionModal({
         </div>
 
         {/* Choice 2: Guided Free CPA Offer Unlock */}
-        <div className="bg-[#ECFDF5] border border-emerald-200 rounded-2xl p-4 space-y-3">
-          <div className="space-y-1 pb-2.5 border-b border-emerald-200/70">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#047857]">
-              Free Access Option · 30 Seconds
-            </p>
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-base font-extrabold text-slate-900 leading-snug">
+        <div className="bg-[#ECFDF5] border border-emerald-200 rounded-xl p-3.5 space-y-2">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/70">
+            <div>
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#047857]">
+                Free Access Option · 30 Seconds
+              </p>
+              <h3 className="font-display text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                 Unlock 100% Free PDF
               </h3>
-              <span className="font-display text-2xl font-extrabold text-[#059669] font-mono tabular-nums shrink-0">
-                $0.00
-              </span>
             </div>
+            <span className="font-display text-lg sm:text-xl font-extrabold text-[#059669] font-mono tabular-nums shrink-0">
+              $0.00
+            </span>
           </div>
 
           {/* Clear mini-steps so users finish the offer */}
-          <ol className="text-xs text-slate-700 space-y-1 font-medium pl-1">
+          <ol className="text-xs text-slate-700 space-y-0.5 font-medium leading-snug">
             <li>1. Click &ldquo;FREE DOWNLOAD&rdquo; below to open verification</li>
             <li>2. Complete 1 quick sponsor step (takes ~30 seconds)</li>
             <li>3. Your printable PDF guide unlocks automatically</li>
@@ -169,7 +169,7 @@ export default function PatternActionModal({
             href={pattern.cpa_locker_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[50px]"
+            className="w-full py-2.5 px-4 bg-[#059669] hover:bg-[#047857] text-white text-sm font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[44px]"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>FREE DOWNLOAD</span>

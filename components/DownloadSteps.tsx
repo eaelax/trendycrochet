@@ -6,21 +6,21 @@ export default function DownloadSteps() {
   return (
     <section
       id="steps"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7"
     >
-      <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xs">
-        <div className="mb-6">
-          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-xs">
+        <div className="mb-4">
+          <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900">
             Simple, Safe PDF Delivery
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Choose $2 instant checkout or unlock free in 30 seconds.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          <div className="bg-[#EFF6FF] border border-blue-200/80 rounded-2xl p-5 flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+          <div className="bg-[#EFF6FF] border border-blue-200/80 rounded-xl p-4 flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div>
@@ -33,8 +33,8 @@ export default function DownloadSteps() {
             </div>
           </div>
 
-          <div className="bg-[#ECFDF5] border border-emerald-200/80 rounded-2xl p-5 flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#059669] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="bg-[#ECFDF5] border border-emerald-200/80 rounded-xl p-4 flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#059669] text-white flex items-center justify-center shrink-0 shadow-xs">
               <LockOpen className="w-4 h-4" />
             </div>
             <div>
@@ -47,8 +47,8 @@ export default function DownloadSteps() {
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>

@@ -56,23 +56,23 @@ export default function PatternDetailClient({
 
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-        <div className="mb-5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5">
+        <div className="mb-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#2563EB] shadow-xs transition-all"
           >
-            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        {/* Guided 2-Column Sales & Offer Showcase — Equal Column Height */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-start md:items-stretch">
-          {/* LEFT: Gallery-Framed Pattern Visual matching right-column height */}
+        {/* Guided 2-Column Sales & Offer Showcase — Fits Both CTAs Above the Fold */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-7 items-start md:items-stretch">
+          {/* LEFT: Gallery-Framed Pattern Visual matching compact right column height */}
           <div className="md:col-span-5 flex w-full">
-            <div className="w-full aspect-square md:aspect-auto md:h-full rounded-3xl bg-white border border-slate-200/90 shadow-sm p-2.5 flex">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-100">
+            <div className="w-full aspect-square md:aspect-auto md:h-full md:max-h-[440px] rounded-2xl bg-white border border-slate-200/90 shadow-sm p-2 flex">
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-slate-100">
                 <Image
                   src={useFallback ? studioFallbackImg : rawUrl}
                   alt={pattern.title}
@@ -82,10 +82,10 @@ export default function PatternDetailClient({
                   className="object-cover"
                   onError={() => setImageError(true)}
                   referrerPolicy="no-referrer"
-                  sizes="(max-width: 768px) 100vw, 42vw"
+                  sizes="(max-width: 768px) 100vw, 40vw"
                 />
                 {pattern.is_best_seller && (
-                  <span className="absolute top-3 left-3 bg-[#DC2626] text-white text-xs font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-lg shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-[#DC2626] text-white text-[11px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md shadow-sm">
                     BEST SELLER
                   </span>
                 )}
@@ -93,16 +93,16 @@ export default function PatternDetailClient({
             </div>
           </div>
 
-          {/* RIGHT: Title + Guided $2 Buy & 30s Free Offer Completion */}
+          {/* RIGHT: Title + Both $2 Buy & 30s Free Download Buttons Visible Above the Fold */}
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-7 space-y-4 flex flex-col justify-between"
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="md:col-span-7 space-y-2.5 flex flex-col justify-between"
           >
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-500">
+            <div className="space-y-2.5">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-semibold text-slate-500">
                   <span className="text-[#2563EB] font-bold uppercase tracking-wide shrink-0">
                     {pattern.difficulty_tag || 'Beginner Friendly'}
                   </span>
@@ -121,29 +121,29 @@ export default function PatternDetailClient({
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                <h1 className="font-display text-xl sm:text-2xl lg:text-[26px] font-extrabold text-slate-900 leading-tight tracking-tight">
                   {pattern.title}
                 </h1>
               </div>
 
               {/* Option 1: Instant Direct Purchase ($2.00) */}
-              <div className="bg-[#EFF6FF] border border-blue-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
-                <div className="space-y-1 pb-3 border-b border-blue-200/70">
-                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
-                    Fastest Option · Zero Steps
-                  </p>
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="font-display text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              <div className="bg-[#EFF6FF] border border-blue-200 rounded-xl p-3 sm:p-3.5 space-y-2.5 shadow-xs">
+                <div className="flex items-center justify-between gap-3 pb-2 border-b border-blue-200/70">
+                  <div>
+                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                      Fastest Option · Zero Steps
+                    </p>
+                    <h2 className="font-display text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                       Instant Printable PDF
                     </h2>
-                    <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
-                      <span className="font-display text-xl sm:text-3xl font-extrabold text-[#DC2626] line-through">
-                        $5.00
-                      </span>
-                      <span className="font-display text-xl sm:text-3xl font-extrabold text-slate-900">
-                        $2.00
-                      </span>
-                    </div>
+                  </div>
+                  <div className="flex items-baseline gap-2 shrink-0 font-mono tabular-nums">
+                    <span className="font-display text-lg sm:text-2xl font-extrabold text-[#DC2626] line-through">
+                      $5.00
+                    </span>
+                    <span className="font-display text-lg sm:text-2xl font-extrabold text-slate-900">
+                      $2.00
+                    </span>
                   </div>
                 </div>
 
@@ -151,30 +151,30 @@ export default function PatternDetailClient({
                   href={directBuyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
+                  className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[42px]"
                 >
-                  <ShoppingBag className="w-5 h-5 shrink-0" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>BUY NOW</span>
                 </a>
               </div>
 
               {/* Option 2: Guided Free CPA Offer Unlock */}
-              <div className="bg-[#ECFDF5] border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
-                <div className="space-y-1 pb-3 border-b border-emerald-200/70">
-                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#047857]">
-                    Free Access Option · 30 Seconds
-                  </p>
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="font-display text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              <div className="bg-[#ECFDF5] border border-emerald-200 rounded-xl p-3 sm:p-3.5 space-y-2 shadow-xs">
+                <div className="flex items-center justify-between gap-3 pb-2 border-b border-emerald-200/70">
+                  <div>
+                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#047857]">
+                      Free Access Option · 30 Seconds
+                    </p>
+                    <h2 className="font-display text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                       Unlock 100% Free PDF
                     </h2>
-                    <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#059669] font-mono tabular-nums shrink-0">
-                      $0.00
-                    </span>
                   </div>
+                  <span className="font-display text-lg sm:text-2xl font-extrabold text-[#059669] font-mono tabular-nums shrink-0">
+                    $0.00
+                  </span>
                 </div>
 
-                <ol className="text-xs sm:text-sm text-slate-700 space-y-1 font-medium pl-1">
+                <ol className="text-xs text-slate-700 space-y-0.5 font-medium leading-snug">
                   <li>1. Click &ldquo;FREE DOWNLOAD&rdquo; below</li>
                   <li>2. Complete 1 quick sponsor verification (~30 seconds)</li>
                   <li>3. Your printable PDF file unlocks automatically</li>
@@ -184,32 +184,32 @@ export default function PatternDetailClient({
                   href={pattern.cpa_locker_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 bg-[#059669] hover:bg-[#047857] text-white text-base font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all min-h-[52px]"
+                  className="w-full py-2.5 px-4 bg-[#059669] hover:bg-[#047857] text-white text-sm font-extrabold tracking-wide rounded-xl flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all min-h-[42px]"
                 >
-                  <Download className="w-5 h-5 shrink-0" />
+                  <Download className="w-4 h-4 shrink-0" />
                   <span>FREE DOWNLOAD</span>
                 </a>
               </div>
             </div>
 
             {/* Security Bar + Description */}
-            <div className="space-y-3 pt-1">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-700 font-semibold">
-                <span className="inline-flex items-center gap-1.5">
+            <div className="space-y-1.5 pt-0.5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs text-slate-700 font-semibold">
+                <span className="inline-flex items-center gap-1">
                   <Lock className="w-3.5 h-3.5 text-[#059669]" />
                   256-Bit SSL Checkout
                 </span>
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1">
                   <FileCheck2 className="w-3.5 h-3.5 text-[#2563EB]" />
                   Verified Virus-Free PDF
                 </span>
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#059669]" />
                   Instant Access
                 </span>
               </div>
 
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {pattern.description ||
                   'Download the full printable PDF crochet pattern with round-by-round stitch counts, yarn weight details, and clear assembly instructions.'}
               </p>

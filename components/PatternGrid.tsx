@@ -21,10 +21,10 @@ export default function PatternGrid({
   return (
     <section
       id="patterns"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6"
     >
       {searchQuery.trim() && (
-        <div className="flex items-center justify-between bg-white border border-slate-200 rounded-2xl px-4 py-3 mb-5 shadow-xs">
+        <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-2.5 mb-4 shadow-xs">
           <p className="text-xs sm:text-sm text-slate-700">
             Results for{' '}
             <span className="font-bold text-slate-900">
@@ -46,7 +46,7 @@ export default function PatternGrid({
 
       {/* Pattern Grid */}
       {patterns.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {patterns.map((pattern) => (
             <PatternCard
               key={pattern.id}

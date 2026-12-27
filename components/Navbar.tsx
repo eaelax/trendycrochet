@@ -18,10 +18,10 @@ export default function Navbar() {
   return (
     <>
       <header className="w-full sticky top-0 z-40 bg-[#1E293B] border-b border-slate-700/80 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-center">
           <Link
             href="/"
-            className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight text-white whitespace-nowrap select-none"
+            className="font-display text-xl sm:text-[22px] font-extrabold tracking-tight text-white whitespace-nowrap select-none"
           >
             Trendy <span className="text-blue-400">Crochet</span>
           </Link>
@@ -34,16 +34,16 @@ export default function Navbar() {
         aria-label="Seasonal promotion and pattern access notice"
         className="w-full bg-[#FECACA] border-b border-[#FCA5A5] text-[#0F172A] overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[42px] py-2 flex items-center justify-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[34px] py-1.5 flex items-center justify-center">
           <AnimatePresence mode="wait" initial={false}>
             {activeIndex === 0 ? (
               <motion.div
                 key="sale-offer"
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs sm:text-sm leading-snug"
+                className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-xs leading-snug"
               >
                 <span className="font-extrabold uppercase tracking-wider text-[#B91C1C]">
                   60% Off
@@ -64,11 +64,11 @@ export default function Navbar() {
             ) : (
               <motion.div
                 key="instant-access"
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-xs sm:text-sm leading-snug"
+                className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-xs leading-snug"
               >
                 <span className="font-extrabold uppercase tracking-wider text-[#1D4ED8]">
                   Instant PDF
